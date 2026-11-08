@@ -59,6 +59,22 @@ Demo images:
 
 This creates and manages GitHub issues for TODO lines in your codebase, helping you keep local notes and remote tracking in sync.
 
+## Common commands
+
+Run the command from a Git repository:
+
+```bash
+rf help
+rf check
+rf repo-stats
+rf commit-calendar
+rf tags
+rf increment-tag patch
+rf open-issues
+```
+
+Use `rf help` for the complete command and option list. Commands that query or update GitHub require a token and an appropriate repository remote.
+
 ## 🧠 Notes
 
 This project is inspired by [snitch](https://github.com/tsoding/snitch).
