@@ -71,6 +71,16 @@ func ReducedMessage(issue git.GithubIssueResponse, index, width int) error {
 	return nil
 }
 
+func hasVerboseFlag(args []string) bool {
+	for _, flag := range args {
+		if flag == "--verbose" || flag == "-v" {
+			return true
+		}
+	}
+
+	return false
+}
+
 func CLI(CommandLineArguments []string) error {
 	// aphrodite.PrintColour("Cyan", "I have found additional command line arguments, switching to CLI mode\n")
 
@@ -82,6 +92,11 @@ func CLI(CommandLineArguments []string) error {
 
 		switch command {
 		default:
+
+			if command == "--verbose" || command == "-v" {
+				continue
+			}
+
 			aphrodite.PrintError(command + " is not recognised")
 		case "debug", "--debug", "-debug", "-d":
 			continue
@@ -110,8 +125,10 @@ func CLI(CommandLineArguments []string) error {
 		case "check", "--check", "-c":
 			entries := git_utils.MakeDirectoryList(git_utils.FindFilesInCurrentDirectory())
 
+			verbose := hasVerboseFlag(CommandLineArguments)
+
 			for _, entry := range entries {
-				ErrCheckingForUpdate := git.CheckForGitUpdate(entry)
+				ErrCheckingForUpdate := git.CheckForGitUpdate(entry, verbose)
 				if ErrCheckingForUpdate != nil {
 					return ErrCheckingForUpdate
 				}
