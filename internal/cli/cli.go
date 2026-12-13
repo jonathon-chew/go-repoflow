@@ -92,6 +92,11 @@ func CLI(CommandLineArguments []string) error {
 
 		switch command {
 		default:
+
+			if command == "--verbose" || command == "-v" {
+				continue
+			}
+
 			aphrodite.PrintError(command + " is not recognised")
 		case "debug", "--debug", "-debug", "-d":
 			continue
