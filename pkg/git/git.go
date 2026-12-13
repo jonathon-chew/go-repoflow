@@ -311,7 +311,7 @@ func NewGitTag(argument string, force bool) error {
 // Entry is the folder that you would like to check if their is an update to git in it.
 // Only does it in the root directory, if recusively going into folders it won't return false positives
 // The only time would be a submodule
-func CheckForGitUpdate(entry string) error {
+func CheckForGitUpdate(entry string, verbose bool) error {
 
 	currentWorkingDirectory, ErrGettingWorkingDirectory := os.Getwd()
 	if ErrGettingWorkingDirectory != nil {
@@ -322,7 +322,9 @@ func CheckForGitUpdate(entry string) error {
 
 	// Fast repo check: is there a .git directory / file?
 	if _, err := os.Stat(filepath.Join(dirPath, ".git")); err != nil {
-		aphrodite.PrintError(fmt.Sprintf("%s not a git folder\n", dirPath)) // not a git repo (or not accessible)
+		if verbose {
+			aphrodite.PrintError(fmt.Sprintf("%s not a git folder\n", dirPath)) // not a git repo (or not accessible)
+		}
 		return nil
 	}
 
