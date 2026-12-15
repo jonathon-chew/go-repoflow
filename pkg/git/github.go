@@ -677,8 +677,8 @@ func CloneAllPublicRepos() {
 		return
 	}
 
-	if confirmPrompt != "y" && confirmPrompt != "Y" {
-		os.Stdin.Write([]byte("You've elected not to carry on"))
+	if strings.ToLower(confirmPrompt) != "y" {
+		fmt.Fprintf(os.Stderr, "You've elected not to carry on")
 		return
 	}
 
@@ -721,7 +721,7 @@ func CloneAllPublicRepos() {
 	}
 
 	// Write header
-	os.Stdin.Write([]byte("# GitHub Repositories"))
+	fmt.Fprintf(os.Stdout, "# GitHub Repositories")
 
 	git_utils.NewDirectory()
 	ErrMovingDirectory := os.Chdir(git_utils.TemporaryDirectory)
@@ -733,9 +733,9 @@ func CloneAllPublicRepos() {
 	// Write out each repo as it's processed
 	for _, repo := range repos {
 		if repo.Name != userName {
-			os.Stdin.Write([]byte("Name: " + repo.Name + "\n"))
-			os.Stdin.Write([]byte("Description: " + repo.Description + "\n"))
-			os.Stdin.Write([]byte("URL: " + repo.Url + "\n\n"))
+			fmt.Fprint(os.Stdout, "Name: "+repo.Name+"\n")
+			fmt.Fprint(os.Stdout, "Description: "+repo.Description+"\n")
+			fmt.Fprint(os.Stdout, "URL: "+repo.Url+"\n\n")
 
 			cmd := exec.Command("git", "clone", "--depth", "1", repo.Url)
 			var stderr bytes.Buffer
